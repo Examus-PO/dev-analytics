@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Навигация по материалам передачи дел Examus">
+  <title>Передача дел Адили · Examus</title>
+  <style>
+    @font-face { font-family: Inter; src: url('./assets/Inter.ttf') format('truetype'); font-display: swap; }
+    :root { color-scheme: light; --orange:#FE4D01; --pink:#FFDCDB; --ink:#1C1C1C; --muted:#626262; --line:#E8E8E8; --bg:#FFFFFF; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,Arial,sans-serif; font-size:16px; line-height:1.55; }
+    a { color:inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--orange); outline-offset:3px; }
+    .wrap { max-width:1160px; margin:auto; padding:0 28px; }
+    header { border-bottom:1px solid var(--line); background:#fff; }
+    .head { min-height:84px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:18px; text-decoration:none; }
+    .brand img { width:122px; height:auto; display:block; }
+    .brand span { border-left:1px solid #D9D9D9; padding-left:18px; font-size:14px; font-weight:600; }
+    .headlinks { display:flex; gap:10px; align-items:center; }
+    .headlinks a, .button { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:10px 18px; border-radius:999px; font-size:14px; font-weight:650; text-decoration:none; white-space:nowrap; }
+    .headlinks .plain { border:1px solid var(--line); }
+    .button, .headlinks .primary { color:white; background:var(--orange); }
+    .button:hover, .headlinks .primary:hover { background:#D93F00; }
+    .headlinks .plain:hover { border-color:var(--orange); color:var(--orange); }
+    .hero { padding:70px 0 56px; border-bottom:1px solid var(--line); }
+    .eyebrow { display:inline-block; padding:6px 11px; border-radius:4px; background:var(--pink); color:var(--orange); font-size:13px; font-weight:750; letter-spacing:.02em; }
+    h1 { margin:20px 0 18px; font-size:clamp(38px,5.4vw,70px); line-height:1.04; letter-spacing:-.055em; font-weight:750; max-width:850px; }
+    .lead { max-width:760px; margin:0; color:#4A4A4A; font-size:clamp(17px,2vw,20px); line-height:1.55; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .secondary { border:1px solid var(--line); background:#fff; color:var(--ink); }
+    .secondary:hover { border-color:var(--orange); color:var(--orange); }
+    .facts { display:flex; flex-wrap:wrap; gap:12px 28px; margin-top:42px; color:var(--muted); font-size:14px; }
+    .facts strong { color:var(--ink); font-weight:700; }
+    section { padding:58px 0; border-bottom:1px solid var(--line); }
+    .section-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 24px; align-items:end; margin-bottom:26px; }
+    h2 { margin:0; font-size:clamp(27px,3vw,38px); line-height:1.15; letter-spacing:-.035em; font-weight:720; }
+    .section-head p { margin:0; color:var(--muted); max-width:560px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .card { border:1px solid var(--line); border-radius:8px; padding:24px; min-height:245px; display:flex; flex-direction:column; }
+    .card:hover { border-color:#FFB295; box-shadow:0 10px 34px rgba(28,28,28,.045); }
+    .number { width:32px; height:32px; border-radius:4px; background:var(--pink); color:var(--orange); display:grid; place-items:center; font-size:13px; font-weight:800; }
+    .card h3 { margin:20px 0 8px; font-size:20px; letter-spacing:-.025em; line-height:1.3; }
+    .card p { margin:0 0 18px; color:var(--muted); font-size:14px; }
+    .links { margin-top:auto; display:flex; gap:9px; flex-wrap:wrap; }
+    .links a { color:var(--orange); text-decoration:none; font-size:14px; font-weight:650; border-bottom:1px solid transparent; }
+    .links a:hover { border-color:var(--orange); }
+    .links a+a::before { content:'·'; color:#BDBDBD; margin-right:9px; }
+    .resources { display:grid; grid-template-columns:1fr 1fr; gap:14px 28px; }
+    .resource { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; border-bottom:1px solid var(--line); padding:16px 0; text-decoration:none; }
+    .resource:hover .resource-title { color:var(--orange); }
+    .resource-title { font-weight:630; }
+    .resource small { display:block; margin-top:4px; color:var(--muted); font-size:13px; line-height:1.45; }
+    .resource::after { content:'↗'; color:var(--orange); font-size:20px; line-height:1; }
+    .notice { border-left:3px solid var(--orange); background:#FFF7F3; border-radius:0 8px 8px 0; padding:18px 22px; color:#454545; font-size:14px; }
+    .notice strong { color:var(--ink); }
+    footer { padding:34px 0 52px; color:var(--muted); font-size:13px; }
+    footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    @media (max-width:900px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:620px) { .wrap { padding:0 18px; } .head { min-height:76px; } .brand span { display:none; } .headlinks .plain { display:none; } .headlinks a { padding:9px 13px; } .hero { padding:48px 0 42px; } .grid,.resources { grid-template-columns:1fr; } section { padding:44px 0; } .card { min-height:0; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <a class="brand" href="#top" aria-label="Examus — начало страницы"><img src="./assets/examus-logo.svg" alt="Examus"><span>Передача дел Адили</span></a>
+      <nav class="headlinks" aria-label="Быстрые ссылки">
+        <a class="plain" href="#sections">Разделы</a>
+        <a class="primary" href="https://drive.google.com/drive/folders/19XPk3qdeP-zZ80SggDaJAaWnIpbXrI63" target="_blank" rel="noopener noreferrer">Открыть архив</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="hero"><div class="wrap">
+      <span class="eyebrow">EXAMUS · 21.12.2026</span>
+      <h1>Передача дел Адили</h1>
+      <p class="lead">Одна точка входа для базы знаний, продаж, дашбордов, официальных писем и клиентских материалов. Файлы хранятся в Google Drive; доступ к ним определяется правами Drive.</p>
+      <div class="hero-actions">
+        <a class="button" href="https://drive.google.com/drive/folders/19XPk3qdeP-zZ80SggDaJAaWnIpbXrI63" target="_blank" rel="noopener noreferrer">Папка передачи в Drive</a>
+        <a class="button secondary" href="https://docs.google.com/document/d/1aqpcY9SbGJE79E9HgvVgCR5wUf0Je4tby8HfcfeAlQo/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Каталог прямых ссылок</a>
+      </div>
+      <div class="facts"><span><strong>930</strong> локальных файлов в полном архиве</span><span><strong>60</strong> писем отдельными файлами</span><span><strong>67</strong> клиентских файлов отдельными файлами</span></div>
+    </div></div>
+    <section id="sections"><div class="wrap">
+      <div class="section-head"><h2>Разделы передачи</h2><p>Сначала открой нужный блок. В каждом есть описание, файлы и рабочие ссылки.</p></div>
+      <div class="grid">
+        <article class="card"><span class="number">01</span><h3>База знаний</h3><p>Продуктовая база, источники, расхождения и аудит публичной справки.</p><div class="links"><a href="https://drive.google.com/drive/folders/1CKPH7osg3rMFtBosTD5wQi5hqhk6MOcj" target="_blank" rel="noopener noreferrer">Файлы</a><a href="https://docs.google.com/document/d/1zPjjUhaZWTnJcMfHAEs6FkdladjYSZh5/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Как работать</a></div></article>
+        <article class="card"><span class="number">02</span><h3>Отдел продаж</h3><p>Правила работы, живые таблицы, прогноз поступлений и план продаж.</p><div class="links"><a href="https://docs.google.com/document/d/1z-rxpnAbFOU3W-kParPV3e_AHkg8r6hV/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Правила</a><a href="https://docs.google.com/spreadsheets/d/1ypOG62B0GkyLMWRYxD6jbsjH4KNLVknfySBnutpeh00/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Поступления</a></div></article>
+        <article class="card"><span class="number">03</span><h3>Дашборды</h3><p>Четыре действующие страницы, код, снимок и инструкция по переносу запуска.</p><div class="links"><a href="https://examus-po.github.io/dev-analytics/" target="_blank" rel="noopener noreferrer">Смотреть</a><a href="https://docs.google.com/document/d/1vx1d5VKxeLz3MMbANZOIzOzC1dqO_Eih/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Передача</a><a href="https://drive.google.com/drive/folders/1bkrtCdh9I6Xla4eszXQc7NLDkhdZUrhl" target="_blank" rel="noopener noreferrer">Код</a></div></article>
+        <article class="card"><span class="number">04</span><h3>Официальные письма</h3><p>Мосбиржа, СПбГУ и другие адресаты. PDF и исходники можно открыть отдельно.</p><div class="links"><a href="https://drive.google.com/drive/folders/1UwvwyJ1Fmccsq_SGC58aQRnp6jP7tjZh" target="_blank" rel="noopener noreferrer">Все письма</a><a href="https://drive.google.com/drive/folders/1-HNSQ80OiwOOHYb-PQBrMXuuDifl0qMd" target="_blank" rel="noopener noreferrer">Мосбиржа</a><a href="https://drive.google.com/drive/folders/1G8JDJKj02mL9JO8M6_XBFK4-9ci5Oqyq" target="_blank" rel="noopener noreferrer">СПбГУ</a></div></article>
+        <article class="card"><span class="number">05</span><h3>Клиентские материалы</h3><p>КП, инструкции, новости и обновления продукта, ЕБС. Полные клиентские папки есть в архиве.</p><div class="links"><a href="https://drive.google.com/drive/folders/1lECXc0wWMVSxaeftLu9QKgttnn-W01nZ" target="_blank" rel="noopener noreferrer">Отдельные файлы</a><a href="https://drive.google.com/drive/folders/1F6gALrk3wTBEU_hidnG57UvJg56ySUow" target="_blank" rel="noopener noreferrer">Полный архив</a></div></article>
+        <article class="card"><span class="number">06</span><h3>Остальные направления</h3><p>Продукт, разработка, процессы, ИБ, аттестация, поддержка, подрядчики и внешние встречи.</p><div class="links"><a href="https://docs.google.com/document/d/1O3eiFRI1UvN-ZpL_q7UPFU9mp4uWrPG2/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer">Карта материалов</a><a href="https://drive.google.com/drive/folders/1F6gALrk3wTBEU_hidnG57UvJg56ySUow" target="_blank" rel="noopener noreferrer">Файлы</a></div></article>
+      </div>
+    </div></section>
+    <section id="links"><div class="wrap">
+      <div class="section-head"><h2>Рабочие ссылки</h2><p>Таблицы и страницы, которые продолжают обновляться отдельно от архивной копии.</p></div>
+      <div class="resources">
+        <a class="resource" href="https://docs.google.com/document/d/1aqpcY9SbGJE79E9HgvVgCR5wUf0Je4tby8HfcfeAlQo/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span><span class="resource-title">Каталог прямых ссылок</span><small>Письма, клиентские файлы, рабочие ссылки и архивы</small></span></a>
+        <a class="resource" href="https://docs.google.com/document/d/1UZIpUUcHXwDVbxT0Y92-vbWjCjPWV14u/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span><span class="resource-title">С чего начать</span><small>Состав архива и порядок передачи</small></span></a>
+        <a class="resource" href="https://docs.google.com/spreadsheets/d/1ypOG62B0GkyLMWRYxD6jbsjH4KNLVknfySBnutpeh00/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span><span class="resource-title">Реестр поступлений 2026</span><small>Платежный прогноз и факт</small></span></a>
+        <a class="resource" href="https://docs.google.com/spreadsheets/d/17Rw2OKE4XffBLHWeCcxpTm3L2DbZYRDH/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span><span class="resource-title">Пайплайн отдела продаж</span><small>Рабочая таблица отдела</small></span></a>
+        <a class="resource" href="https://docs.google.com/spreadsheets/d/1fdLmHjhfPgKWOnOa4p8U_nW1-kx0fqWxzn4TPFBI4oM/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span><span class="resource-title">Реестр правок базы знаний</span><small>Ошибки и уточнения публичной справки</small></span></a>
+        <a class="resource" href="https://docs.google.com/spreadsheets/d/1c-YpDdeE6HLTmXhdi2ossaj-Z7--IYZnxD01DtPVG0A/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span><span class="resource-title">Регламент доски разработки</span><small>Рабочий документ по процессу задач</small></span></a>
+        <a class="resource" href="https://examus-po.github.io/dev-analytics/compare.html" target="_blank" rel="noopener noreferrer"><span><span class="resource-title">Сравнение спринтов</span><small>Дашборд разработки</small></span></a>
+        <a class="resource" href="https://examus-po.github.io/dev-analytics/ttm.html" target="_blank" rel="noopener noreferrer"><span><span class="resource-title">Time to market</span><small>Скорость прохождения задач</small></span></a>
+        <a class="resource" href="https://examus-po.github.io/dev-analytics/supdev.html" target="_blank" rel="noopener noreferrer"><span><span class="resource-title">Третья линия</span><small>Жизненный цикл задач поддержки</small></span></a>
+        <a class="resource" href="https://drive.google.com/file/d/1ecbZNFtN10ddvHAOcZQ6lWTCzLhqIaCo/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span><span class="resource-title">Реестр всех локальных файлов</span><small>930 путей, архивная часть, размер и SHA-256</small></span></a>
+      </div>
+    </div></section>
+    <section><div class="wrap"><div class="notice"><strong>При передаче доступа:</strong> эта страница открытая, а материалы находятся в Google Drive. Проверь права на папку и на живые таблицы для принимающих коллег. Токены и личные настройки в архив не включены; запуск дашбордов нужно перенести с личного компьютера.</div></div></section>
+  </main>
+  <footer><div class="wrap"><span>Examus · Передача дел · 21 декабря 2026</span><span>Файлы и актуальность проверяются в Google Drive и рабочих системах</span></div></footer>
+</body>
+</html>
